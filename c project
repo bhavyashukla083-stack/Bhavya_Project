@@ -1,0 +1,103 @@
+8. #include <stdio.h> 
+9.  
+10. struct employee { 
+11.     int id; 
+12.     char name[20]; 
+13.     float basic; 
+14.     float hra, da, pf, netsal; 
+15. }; 
+16.  
+17. // salary calculate karne wali function 
+18. void salary(struct employee *e) { 
+19.     e->hra = e->basic * 0.20; 
+20.     e->da  = e->basic * 0.10; 
+21.     e->pf  = e->basic * 0.05; 
+22.  
+23.     e->netsal = e->basic + e->hra + e->da - e->pf; 
+24. } 
+25.  
+26. // employee details show karna 
+27. void show(struct employee e) { 
+28.     printf("\n---------------------------\n"); 
+29.     printf("Employee ID      : %d\n", e.id); 
+30.     printf("Employee Name    : %s\n", e.name); 
+31.     printf("Basic Salary     : %.2f\n", e.basic); 
+32.     printf("HRA              : %.2f\n", e.hra); 
+33.     printf("DA               : %.2f\n", e.da); 
+34.     printf("PF               : %.2f\n", e.pf); 
+35.     printf("Net Salary       : %.2f\n", e.netsal); 
+36.     printf("---------------------------\n"); 
+37. } 
+38.  
+39. int main() { 
+40.  
+41.     struct employee emp[20]; 
+42.     int ch, total = 0; 
+43.     int i; 
+44.  
+45.     do { 
+46.         printf("\n===== PAYROLL SYSTEM =====\n"); 
+47.         printf("1. Add Employee\n"); 
+48.         printf("2. Calculate Salary\n"); 
+49.         printf("3. Display Employee\n"); 
+50.         printf("4. Exit\n"); 
+51.         printf("Enter choice: "); 
+52.         scanf("%d", &ch); 
+53.  
+54.         switch(ch) { 
+55.  
+56.             case 1: 
+57.                 printf("\nEnter Employee ID: "); 
+58.                 scanf("%d",&emp[total].id); 
+59.  
+60.                 printf("Enter Employee Name: "); 
+61.                 scanf("%s",emp[total].name); 
+62.  
+63.                 printf("Enter Basic Salary: "); 
+64.                 scanf("%f",&emp[total].basic); 
+65.  
+66.                 total++; 
+67.                 printf("Employee Added!\n"); 
+68.             break; 
+69.  
+70.             case 2: 
+71.                 if(total == 0) { 
+72.                     printf("\nNo employee found!\n"); 
+73.                 } else { 
+74.                     for(i = 0; i < total; i++){ 
+75.                         salary(&emp[i]); 
+76.                     } 
+77.                     printf("\nSalary Calculated 
+Successfully!\n"); 
+78.                 } 
+79.             break; 
+80.  
+81.             case 3: 
+82.                 if(total == 0) { 
+83.                     printf("\nNo employee to display!\n"); 
+84.                 } else { 
+85.                     for(i = 0; i < total; i++){ 
+86.                         show(emp[i]); 
+87.                     } 
+88.                 } 
+89.             break; 
+90.  
+91.             case 4: 
+92.                 printf("\nThank you!\n"); 
+93.             break; 
+94.  
+95.             default: 
+96.                 printf("\nInvalid choice!\n");97.         } 
+98.  
+99.     } while(ch != 4); 
+100.  
+101.     return 0; 
+102. } 
+103.  
+ 
+ 
+ 
+ 
+ 
+ 
+8.Output 
